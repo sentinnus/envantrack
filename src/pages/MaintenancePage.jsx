@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, CheckCircle2, ListChecks, X, Wrench, ClipboardList } from 'lucide-react';
-import { storage } from '../services/storage.js';
+import { useAppContext } from '../context/AppContext';
 import {
   DEFAULT_CHECKLIST,
   periodLabel,
@@ -28,7 +28,7 @@ function statusBadgeClass(kind) {
 }
 
 export default function MaintenancePage() {
-  const [db, setDb] = useState(() => storage.init());
+  const { db, isEditor, saveDb } = useAppContext();
   const [filter, setFilter] = useState('all');
   const [showAdd, setShowAdd] = useState(false);
   const [toast, setToast] = useState('');
@@ -57,15 +57,16 @@ export default function MaintenancePage() {
     return true;
   });
 
-  const toggleCheck = (assetId, itemId) => {
+  const toggleCheck = async (assetId, itemId) => {
+    if (!isEditor) return;
     const current = checklists[assetId] || {};
     const nextForAsset = { ...current, [itemId]: !current[itemId] };
     const nextChecklists = { ...checklists, [assetId]: nextForAsset };
-    const updated = storage.write({ ...db, checklists: nextChecklists });
-    setDb(updated);
+    await saveDb({ ...db, checklists: nextChecklists });
   };
 
-  const handleComplete = (asset) => {
+  const handleComplete = async (asset) => {
+    if (!isEditor) return;
     const today = todayISO();
     const checked = DEFAULT_CHECKLIST.filter((item) => (checklists[asset.id] || {})[item.id]);
     const note = checked.length
@@ -108,17 +109,17 @@ export default function MaintenancePage() {
       movements: nextMovements,
       checklists: nextChecklists
     };
-    storage.write(nextDb);
-    setDb(storage.init());
+    const saved = await saveDb(nextDb);
+    if (!saved) return;
 
     const due = new Date();
     due.setDate(due.getDate() + periodDays(asset.periyot));
     setToast(`${asset.ad} bakımı tamamlandı. Sonraki bakım: ${formatDate(due.toISOString().slice(0, 10))}`);
   };
 
-  const handleAddPlan = (event) => {
+  const handleAddPlan = async (event) => {
     event.preventDefault();
-    if (!plan.assetId) return;
+    if (!plan.assetId || !isEditor) return;
     const nextAssets = (db.assets || []).map((a) => (
       a.id === plan.assetId
         ? {
@@ -129,8 +130,8 @@ export default function MaintenancePage() {
           }
         : a
     ));
-    storage.write({ ...db, assets: nextAssets });
-    setDb(storage.init());
+    const saved = await saveDb({ ...db, assets: nextAssets });
+    if (!saved) return;
     setShowAdd(false);
     setPlan({ assetId: '', periyot: 'aylik', sonBakim: todayISO() });
     setToast('Bakım planı kaydedildi.');
@@ -143,9 +144,11 @@ export default function MaintenancePage() {
           <h1 className="page-title">Rutin Bakım Çizelgesi</h1>
           <p className="page-subtitle">Periyodik bakım takibi, kontrol listesi ve tamamlama</p>
         </div>
-        <button type="button" onClick={() => setShowAdd(true)} className="btn-primary self-start sm:self-auto">
-          <Plus className="h-4 w-4" /> Yeni Bakım Planı
-        </button>
+        {isEditor && (
+          <button type="button" onClick={() => setShowAdd(true)} className="btn-primary self-start sm:self-auto">
+            <Plus className="h-4 w-4" /> Yeni Bakım Planı
+          </button>
+        )}
       </div>
 
       {toast && (
@@ -249,6 +252,7 @@ export default function MaintenancePage() {
                                 type="checkbox"
                                 checked={checked}
                                 onChange={() => toggleCheck(asset.id, item.id)}
+                                disabled={!isEditor}
                                 className="h-4 w-4 shrink-0 accent-emerald-600"
                               />
                               <span className="leading-5">{item.label}</span>
@@ -266,13 +270,17 @@ export default function MaintenancePage() {
                   </div>
 
                   <div className="flex shrink-0 flex-row items-center gap-3 lg:w-44 lg:flex-col lg:items-stretch">
-                    <button
-                      type="button"
-                      onClick={() => handleComplete(asset)}
-                      className="btn-primary w-full whitespace-nowrap"
-                    >
-                      <CheckCircle2 className="h-4 w-4" /> Bakımı Tamamla
-                    </button>
+                    {isEditor ? (
+                      <button
+                        type="button"
+                        onClick={() => handleComplete(asset)}
+                        className="btn-primary w-full whitespace-nowrap"
+                      >
+                        <CheckCircle2 className="h-4 w-4" /> Bakımı Tamamla
+                      </button>
+                    ) : (
+                      <p className="text-center text-xs text-zinc-500">Bakım işlemi için ekip girişi gerekir.</p>
+                    )}
                     <p className="text-center text-[11px] leading-4 text-zinc-400">
                       {doneCount === DEFAULT_CHECKLIST.length
                         ? 'Tüm kontroller tamam'

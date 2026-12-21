@@ -3,8 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Plus, Trash2, Edit, Eye, Search } from 'lucide-react';
 import AssetFormDialog from '../components/AssetFormDialog';
 import ConfirmDialog from '../components/ConfirmDialog';
-import { storage } from '../services/storage.js';
 import { isCritical, CATEGORIES, STATUS_OPTIONS } from '../lib/format.js';
+import { useAppContext } from '../context/AppContext';
 
 export default function AssetsPage({ newAsset = false, editMode = false }) {
   const navigate = useNavigate();
@@ -17,9 +17,10 @@ export default function AssetsPage({ newAsset = false, editMode = false }) {
   const [showConfirm, setShowConfirm] = useState(false);
   const [editingAsset, setEditingAsset] = useState(null);
   const [deletingId, setDeletingId] = useState(null);
-  const [db, setDb] = useState(() => storage.init());
+  const { db, isEditor, saveDb } = useAppContext();
 
   useEffect(() => {
+    if (!isEditor) return;
     if (editMode && routeId) {
       const found = (db.assets || []).find((asset) => asset.id === routeId);
       if (found) {
@@ -30,8 +31,7 @@ export default function AssetsPage({ newAsset = false, editMode = false }) {
       setEditingAsset(null);
       setShowForm(true);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [db, editMode, isEditor, newAsset, routeId]);
 
   const assets = (db.assets || []).filter((asset) => {
     if (query && !asset.ad.toLowerCase().includes(query.toLowerCase())) return false;
@@ -41,11 +41,12 @@ export default function AssetsPage({ newAsset = false, editMode = false }) {
     return true;
   }).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
 
-  const handleSave = (data) => {
+  const handleSave = async (data) => {
     const nextAssets = editingAsset
       ? db.assets.map((asset) => asset.id === editingAsset.id ? { ...asset, ...data, updatedAt: new Date().toISOString() } : asset)
       : [...db.assets, { ...data, id: 'id-' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36), kod: 'EVT-' + String((db.assets || []).length + 1).padStart(3, '0'), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), qrData: 'EVT-' + Date.now() }];
-    setDb(storage.write({ ...db, assets: nextAssets }));
+    const saved = await saveDb({ ...db, assets: nextAssets });
+    if (!saved) return;
     setShowForm(false);
     if (editMode && editingAsset) {
       navigate(`/varlik/${editingAsset.id}`);
@@ -55,9 +56,10 @@ export default function AssetsPage({ newAsset = false, editMode = false }) {
     setEditingAsset(null);
   };
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
     if (!deletingId) return;
-    setDb(storage.write({ ...db, assets: db.assets.filter((asset) => asset.id !== deletingId) }));
+    const saved = await saveDb({ ...db, assets: db.assets.filter((asset) => asset.id !== deletingId) });
+    if (!saved) return;
     setShowConfirm(false);
     setDeletingId(null);
   };
@@ -69,9 +71,11 @@ export default function AssetsPage({ newAsset = false, editMode = false }) {
           <h1 className="page-title">Varlıklar</h1>
           <p className="page-subtitle">Envanter, stok seviyeleri ve varlık işlemleri</p>
         </div>
-        <Link to="/varlik/yeni" className="btn-primary self-start sm:self-auto">
-          <Plus className="h-4 w-4" /> Yeni Varlık
-        </Link>
+        {isEditor && (
+          <Link to="/varlik/yeni" className="btn-primary self-start sm:self-auto">
+            <Plus className="h-4 w-4" /> Yeni Varlık
+          </Link>
+        )}
       </div>
 
       <div className="card mb-5 p-4 sm:p-5">
@@ -131,8 +135,12 @@ export default function AssetsPage({ newAsset = false, editMode = false }) {
                 <td>
                   <div className="flex items-center justify-end gap-1">
                     <Link to={`/varlik/${asset.id}`} className="btn-ghost h-9 w-9 px-0" title="Detay"><Eye className="h-4 w-4" /></Link>
-                    <button onClick={() => { setEditingAsset(asset); setShowForm(true); }} className="btn-ghost h-9 w-9 px-0" title="Düzenle"><Edit className="h-4 w-4" /></button>
-                    <button onClick={() => { setDeletingId(asset.id); setShowConfirm(true); }} className="btn-ghost h-9 w-9 px-0 text-red-600 hover:bg-red-50" title="Sil"><Trash2 className="h-4 w-4" /></button>
+                    {isEditor && (
+                      <>
+                        <button onClick={() => { setEditingAsset(asset); setShowForm(true); }} className="btn-ghost h-9 w-9 px-0" title="Düzenle"><Edit className="h-4 w-4" /></button>
+                        <button onClick={() => { setDeletingId(asset.id); setShowConfirm(true); }} className="btn-ghost h-9 w-9 px-0 text-red-600 hover:bg-red-50" title="Sil"><Trash2 className="h-4 w-4" /></button>
+                      </>
+                    )}
                   </div>
                 </td>
               </tr>
@@ -141,7 +149,7 @@ export default function AssetsPage({ newAsset = false, editMode = false }) {
         </table>
       </div>
 
-      <AssetFormDialog
+      {isEditor && <AssetFormDialog
         isOpen={showForm}
         onClose={() => {
           setShowForm(false);
@@ -150,8 +158,8 @@ export default function AssetsPage({ newAsset = false, editMode = false }) {
         }}
         onSave={handleSave}
         asset={editingAsset}
-      />
-      <ConfirmDialog isOpen={showConfirm} onClose={() => setShowConfirm(false)} onConfirm={handleDelete} title="Varlığı Sil" message="Bu varlığı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz." confirmLabel="Evet, Sil" />
+      />}
+      {isEditor && <ConfirmDialog isOpen={showConfirm} onClose={() => setShowConfirm(false)} onConfirm={handleDelete} title="Varlığı Sil" message="Bu varlığı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz." confirmLabel="Evet, Sil" />}
     </div>
   );
 }

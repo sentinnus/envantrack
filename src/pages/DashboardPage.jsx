@@ -1,10 +1,10 @@
 import React from 'react';
 import { Layout, ShieldAlert, Clock, Package, Truck, AlertCircle, ArrowUpRight } from 'lucide-react';
 import { maintenanceStatus, isCritical, formatDate, formatDateTime, MOVEMENT_LABELS } from '../lib/format.js';
-import { storage } from '../services/storage.js';
+import { useAppContext } from '../context/AppContext';
 
 export default function DashboardPage() {
-  const db = storage.init();
+  const { db } = useAppContext();
   const assets = db.assets || [];
   const movements = db.movements || [];
   const criticalCount = assets.filter(isCritical).length;

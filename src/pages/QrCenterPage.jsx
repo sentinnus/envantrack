@@ -14,12 +14,12 @@ import {
 } from 'lucide-react';
 import { QRCodeCanvas } from 'qrcode.react';
 import { Html5Qrcode } from 'html5-qrcode';
-import { storage } from '../services/storage.js';
+import { useAppContext } from '../context/AppContext';
 import { assetDetailUrl, assetIdFromQr } from '../lib/qr.js';
 
 export default function QrCenterPage() {
   const navigate = useNavigate();
-  const [db] = useState(() => storage.init());
+  const { db } = useAppContext();
   const [selected, setSelected] = useState(() => new Set());
   const [query, setQuery] = useState('');
   const [scanning, setScanning] = useState(false);

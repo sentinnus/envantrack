@@ -1,5 +1,6 @@
 import React from 'react';
 import { BookOpen, CheckCircle2, ExternalLink, QrCode, ShieldCheck, Wrench } from 'lucide-react';
+import { useAppContext } from '../context/AppContext';
 
 const risks = [
   {
@@ -44,6 +45,8 @@ const legalSources = [
 ];
 
 export default function ProjectPage() {
+  const { backendConfigured } = useAppContext();
+
   return (
     <div className="page-shell">
       <div className="page-header">
@@ -88,7 +91,9 @@ export default function ProjectPage() {
             <li className="flex gap-2"><span className="font-bold text-zinc-950">3.</span> Varlık detayından stok veya bakım işlemi yap.</li>
           </ol>
           <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900">
-            Çapraz cihazlarda ortak kayıt için çevrimiçi veritabanı kurulumu gereklidir. Bu bağlantı henüz tamamlanmadı; mevcut prototip kayıtları tarayıcıda saklar.
+            {backendConfigured
+              ? 'Envanter ortak veritabanında saklanır; telefon ve bilgisayar verileri birkaç saniye içinde eşitlenir.'
+              : 'Çapraz cihazlarda ortak kayıt için Supabase bağlantısı gereklidir. Henüz yapılandırılmadı; mevcut prototip kayıtları bu tarayıcıda saklar.'}
           </p>
         </section>
 

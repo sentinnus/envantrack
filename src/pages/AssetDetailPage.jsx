@@ -3,14 +3,14 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Eye, Edit, Trash2, Plus, Minus, Clock, Save } from 'lucide-react';
 import { QRCodeCanvas } from 'qrcode.react';
 import QRCodeCard from '../components/QRCodeCard';
-import { storage } from '../services/storage.js';
 import { formatDate, formatDateTime, timeAgo, maintenanceStatus, periodLabel, isCritical } from '../lib/format.js';
 import { assetDetailUrl } from '../lib/qr.js';
+import { useAppContext } from '../context/AppContext';
 
 export default function AssetDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [db, setDb] = useState(() => storage.init());
+  const { db, isEditor, saveDb } = useAppContext();
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState({});
 
@@ -51,7 +51,7 @@ export default function AssetDetailPage() {
   const movements = (db.movements || []).filter((m) => m.assetId === id).reverse();
   const maintList = (db.maintenance || []).filter((b) => b.assetId === id);
 
-  const handleSave = () => {
+  const handleSave = async () => {
     const nextAssets = db.assets.map((a) => {
       if (a.id === id) {
         return {
@@ -64,12 +64,12 @@ export default function AssetDetailPage() {
       }
       return a;
     });
-    const updated = storage.write({ ...db, assets: nextAssets });
-    setDb(updated);
+    const saved = await saveDb({ ...db, assets: nextAssets });
+    if (!saved) return;
     setEditing(false);
   };
 
-  const handleStokChange = (delta) => {
+  const handleStokChange = async (delta) => {
     const miktar = window.prompt(`${delta > 0 ? 'Eklenecek' : 'Çıkarılacak'} miktar:`);
     const n = Math.abs(parseInt(miktar, 10));
     if (isNaN(n) || n <= 0) return;
@@ -96,11 +96,10 @@ export default function AssetDetailPage() {
         kullanici: 'Kullanıcı'
       }
     ];
-    storage.write({ ...db, assets: nextAssets, movements: nextMovements });
-    setDb(storage.init());
+    await saveDb({ ...db, assets: nextAssets, movements: nextMovements });
   };
 
-  const handleBakimTamamla = () => {
+  const handleBakimTamamla = async () => {
     if (!window.confirm('Bu varlık için bakımı tamamlandı olarak işaretlemek istediğinizden emin misiniz?')) return;
     const nextMaint = [
       ...(db.maintenance || []),
@@ -119,11 +118,10 @@ export default function AssetDetailPage() {
       }
       return a;
     });
-    storage.write({ ...db, assets: nextAssets, maintenance: nextMaint });
-    setDb(storage.init());
+    await saveDb({ ...db, assets: nextAssets, maintenance: nextMaint });
   };
 
-  const handleArizaBildir = () => {
+  const handleArizaBildir = async () => {
     const aciklama = window.prompt('Arıza açıklamasını girin:');
     if (!aciklama) return;
     const nextAssets = db.assets.map((a) => {
@@ -144,8 +142,7 @@ export default function AssetDetailPage() {
         kullanici: 'Kullanıcı'
       }
     ];
-    storage.write({ ...db, assets: nextAssets, movements: nextMovements });
-    setDb(storage.init());
+    await saveDb({ ...db, assets: nextAssets, movements: nextMovements });
   };
 
   const durumColor = asset.durum === 'aktif' ? 'bg-green-100 text-green-700' :
@@ -161,8 +158,8 @@ export default function AssetDetailPage() {
         </div>
         <div className="flex items-center gap-2">
           <Link to="/varliklar" className="btn-secondary">← Geri</Link>
-          <button onClick={() => setEditing(true)} className="btn-secondary">Düzenle</button>
-          <button onClick={handleArizaBildir} className="btn-danger">Arıza Bildir</button>
+          {isEditor && <button onClick={() => setEditing(true)} className="btn-secondary">Düzenle</button>}
+          {isEditor && <button onClick={handleArizaBildir} className="btn-danger">Arıza Bildir</button>}
         </div>
       </div>
 
@@ -277,24 +274,26 @@ export default function AssetDetailPage() {
             )}
           </div>
 
-          <div className="card p-6 mt-6">
-            <h2 className="text-lg font-bold text-navy-900 mb-4 flex items-center gap-2">
-              <Plus className="w-4 h-4" /> Stok Güncelleme
-            </h2>
-            <div className="flex gap-2">
-              <button onClick={() => handleStokChange(1)} className="flex-1 btn-primary">
-                Stok Ekle (+)
-              </button>
-              <button onClick={() => handleStokChange(-1)} className="flex-1 btn-secondary">
-                Stok Çıkar (-)
-              </button>
+          {isEditor && (
+            <div className="card p-6 mt-6">
+              <h2 className="text-lg font-bold text-navy-900 mb-4 flex items-center gap-2">
+                <Plus className="w-4 h-4" /> Stok Güncelleme
+              </h2>
+              <div className="flex gap-2">
+                <button onClick={() => handleStokChange(1)} className="flex-1 btn-primary">
+                  Stok Ekle (+)
+                </button>
+                <button onClick={() => handleStokChange(-1)} className="flex-1 btn-secondary">
+                  Stok Çıkar (-)
+                </button>
+              </div>
+              <div className="mt-4">
+                <button onClick={handleBakimTamamla} className="w-full btn-amber">
+                  Bakımı Tamamla
+                </button>
+              </div>
             </div>
-            <div className="mt-4">
-              <button onClick={handleBakimTamamla} className="w-full btn-amber">
-                Bakımı Tamamla
-              </button>
-            </div>
-          </div>
+          )}
 
           <div className="card p-6 mt-6">
             <h2 className="text-lg font-bold text-navy-900 mb-4">Hareket Geçmişi</h2>

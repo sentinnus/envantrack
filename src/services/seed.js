@@ -152,6 +152,11 @@ export const SEED_MAINTENANCE = [
   { id: 'b5', assetId: 'seed-004', tarih: '2026-11-01', periyot: 'aylık', tamamlandi: true, notlar: 'Filtre temizliği' }
 ];
 
+export function createDemoDatabase() {
+  const db = { assets: [], movements: [], maintenance: [], checklists: {} };
+  return seedIfEmpty(db) || db;
+}
+
 export function seedIfEmpty(db) {
   let changed = false;
   if (!db.assets || db.assets.length === 0) {

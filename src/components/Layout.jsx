@@ -1,10 +1,13 @@
 import React from 'react';
 import { Outlet, NavLink, useLocation } from 'react-router-dom';
 import { Menu, Home, Package, Clock, QrCode, BookOpen, X } from 'lucide-react';
+import AuthControl from './AuthControl';
+import { useAppContext } from '../context/AppContext';
 
 export default function LayoutComponent() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const location = useLocation();
+  const { backendConfigured, db, dbError, dbLoading, isEditor, loadRemote } = useAppContext();
 
   const navItems = [
     { to: '/', label: 'Ana Panel', icon: Home },
@@ -44,14 +47,20 @@ export default function LayoutComponent() {
             ))}
           </nav>
 
-          <button
-            type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-zinc-300 transition hover:bg-white/10 hover:text-white md:hidden"
-            onClick={() => setMobileMenuOpen(true)}
-            title="Menüyü aç"
-          >
-            <Menu className="h-5 w-5" />
-          </button>
+          <div className="hidden md:block">
+            <AuthControl />
+          </div>
+          <div className="flex items-center gap-2 md:hidden">
+            <AuthControl />
+            <button
+              type="button"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-zinc-300 transition hover:bg-white/10 hover:text-white"
+              onClick={() => setMobileMenuOpen(true)}
+              title="Menüyü aç"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -86,7 +95,36 @@ export default function LayoutComponent() {
 
       <main className="pt-16 md:pt-16">
         <div className="mx-auto min-h-[calc(100vh-4rem)] max-w-[1600px]">
-          <Outlet />
+          <div className="px-4 pt-3 sm:px-6 lg:px-8">
+            {!backendConfigured && (
+              <div role="status" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-900">
+                Yerel demo modu: kayıtlar yalnızca bu tarayıcıda saklanır ve diğer cihazlarla eşitlenmez.
+              </div>
+            )}
+            {backendConfigured && !isEditor && (
+              <div role="status" className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-xs leading-5 text-blue-900">
+                Görüntüleme herkese açık; kayıtları değiştirmek için yetkili ekip hesabıyla giriş yapın.
+              </div>
+            )}
+            {dbError && (
+              <div role="alert" className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs leading-5 text-red-800">
+                <span>{dbError}</span>
+                <button type="button" onClick={() => loadRemote()} className="font-bold underline">Yeniden dene</button>
+              </div>
+            )}
+          </div>
+          {dbLoading && !db ? (
+            <div className="mx-4 mt-6 rounded-2xl border border-zinc-200 bg-white p-8 text-center text-sm font-semibold text-zinc-500 sm:mx-6 lg:mx-8">
+              Ortak envanter yükleniyor…
+            </div>
+          ) : db ? (
+            <Outlet />
+          ) : (
+            <div className="mx-4 mt-6 rounded-2xl border border-zinc-200 bg-white p-8 text-center sm:mx-6 lg:mx-8">
+              <h1 className="text-base font-bold text-zinc-900">Envanter şu anda yüklenemiyor</h1>
+              <p className="mt-2 text-sm text-zinc-500">Bağlantıyı kontrol edip yeniden deneyin.</p>
+            </div>
+          )}
         </div>
       </main>
 
