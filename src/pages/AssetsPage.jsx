@@ -41,6 +41,41 @@ export default function AssetsPage({ newAsset = false, editMode = false }) {
     return true;
   }).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
 
+  const renderAssetActions = (asset, mobile = false) => (
+    <div className={mobile ? `grid gap-2 ${isEditor ? 'grid-cols-3' : 'grid-cols-1'}` : 'flex items-center justify-end gap-1'}>
+      <Link
+        to={`/varlik/${asset.id}`}
+        className={mobile ? 'btn-secondary min-w-0 px-2 text-xs' : 'btn-ghost h-9 whitespace-nowrap px-2 text-xs'}
+        aria-label={`${asset.ad} detayları`}
+        title="Detay"
+      >
+        <Eye className="h-4 w-4" /><span>Detay</span>
+      </Link>
+      {isEditor && (
+        <>
+          <button
+            type="button"
+            onClick={() => { setEditingAsset(asset); setShowForm(true); }}
+            className={mobile ? 'btn-secondary min-w-0 px-2 text-xs' : 'btn-ghost h-9 whitespace-nowrap px-2 text-xs'}
+            aria-label={`${asset.ad} varlığını düzenle`}
+            title="Düzenle"
+          >
+            <Edit className="h-4 w-4" /><span>Düzenle</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => { setDeletingId(asset.id); setShowConfirm(true); }}
+            className={mobile ? 'btn-danger min-w-0 px-2 text-xs' : 'btn-ghost h-9 whitespace-nowrap px-2 text-xs text-red-600 hover:bg-red-50'}
+            aria-label={`${asset.ad} varlığını sil`}
+            title="Sil"
+          >
+            <Trash2 className="h-4 w-4" /><span>Sil</span>
+          </button>
+        </>
+      )}
+    </div>
+  );
+
   const handleSave = async (data) => {
     const nextAssets = editingAsset
       ? db.assets.map((asset) => asset.id === editingAsset.id ? { ...asset, ...data, updatedAt: new Date().toISOString() } : asset)
@@ -111,8 +146,43 @@ export default function AssetsPage({ newAsset = false, editMode = false }) {
         </div>
       </div>
 
-      <div className="table-shell">
-        <table className="data-table min-w-[920px]">
+      <div className="space-y-3 lg:hidden">
+        {assets.length === 0 ? (
+          <div className="card py-12 text-center text-sm text-zinc-400">Eşleşen varlık bulunamadı</div>
+        ) : assets.map((asset) => (
+          <article key={asset.id} className="card p-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-mono text-xs font-bold text-zinc-500">{asset.kod}</p>
+                <h2 className="mt-1 break-words font-bold text-zinc-950">{asset.ad}</h2>
+                <p className="mt-1 text-xs text-zinc-500">{asset.kategori}</p>
+              </div>
+              <span className={`status-dot shrink-0 ${asset.durum === 'aktif' ? 'bg-emerald-50 text-emerald-700 before:bg-emerald-500' : asset.durum === 'bakımda' ? 'bg-amber-50 text-amber-700 before:bg-amber-500' : asset.durum === 'arızalı' ? 'bg-red-50 text-red-700 before:bg-red-500' : 'bg-zinc-100 text-zinc-600 before:bg-zinc-400'}`}>{asset.durum}</span>
+            </div>
+            <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-sm">
+              <div className="min-w-0">
+                <dt className="text-xs text-zinc-500">Konum</dt>
+                <dd className="break-words font-medium text-zinc-800">{asset.konum || '—'}</dd>
+              </div>
+              <div className="min-w-0">
+                <dt className="text-xs text-zinc-500">Zimmet</dt>
+                <dd className="break-words font-medium text-zinc-800">{asset.zimmetSahibi || '—'}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-zinc-500">Stok / Min. Stok</dt>
+                <dd className={`mt-1 inline-flex rounded-full px-2.5 py-1 font-mono text-xs font-bold ${isCritical(asset) ? 'bg-red-50 text-red-700' : 'bg-zinc-100 text-zinc-700'}`}>{asset.stok} / {asset.minStok}</dd>
+              </div>
+            </dl>
+            <div className="mt-4 border-t border-zinc-100 pt-3">
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.08em] text-zinc-500">İşlemler</p>
+              {renderAssetActions(asset, true)}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="table-shell hidden lg:block">
+        <table className="data-table min-w-[1020px]">
           <thead>
             <tr><th>Kod</th><th>Varlık Adı</th><th>Kategori</th><th>Konum</th><th>Zimmet</th><th className="text-right">Stok</th><th>Durum</th><th className="text-right">İşlemler</th></tr>
           </thead>
@@ -133,15 +203,7 @@ export default function AssetsPage({ newAsset = false, editMode = false }) {
                   <span className={`status-dot ${asset.durum === 'aktif' ? 'bg-emerald-50 text-emerald-700 before:bg-emerald-500' : asset.durum === 'bakımda' ? 'bg-amber-50 text-amber-700 before:bg-amber-500' : asset.durum === 'arızalı' ? 'bg-red-50 text-red-700 before:bg-red-500' : 'bg-zinc-100 text-zinc-600 before:bg-zinc-400'}`}>{asset.durum}</span>
                 </td>
                 <td>
-                  <div className="flex items-center justify-end gap-1">
-                    <Link to={`/varlik/${asset.id}`} className="btn-ghost h-9 w-9 px-0" title="Detay"><Eye className="h-4 w-4" /></Link>
-                    {isEditor && (
-                      <>
-                        <button onClick={() => { setEditingAsset(asset); setShowForm(true); }} className="btn-ghost h-9 w-9 px-0" title="Düzenle"><Edit className="h-4 w-4" /></button>
-                        <button onClick={() => { setDeletingId(asset.id); setShowConfirm(true); }} className="btn-ghost h-9 w-9 px-0 text-red-600 hover:bg-red-50" title="Sil"><Trash2 className="h-4 w-4" /></button>
-                      </>
-                    )}
-                  </div>
+                  {renderAssetActions(asset)}
                 </td>
               </tr>
             ))}
