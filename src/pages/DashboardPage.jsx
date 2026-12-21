@@ -15,20 +15,21 @@ export default function DashboardPage() {
     <div className="page-shell">
       <div className="page-header">
         <div>
+          <p className="mb-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-teal-700">Envanter yönetimi</p>
           <h1 className="page-title">Ana Panel</h1>
           <p className="page-subtitle">Envanterin güncel durumu ve son işlemler</p>
         </div>
-        <div className="flex items-center gap-2 self-start rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-500 shadow-sm sm:self-auto">
-          <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.12)]" />
+        <div className="flex items-center gap-2 self-start rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3.5 py-2 text-xs font-semibold text-emerald-800 shadow-sm sm:self-auto">
+          <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.14)]" />
           {formatDateTime(new Date().toISOString())}
         </div>
       </div>
 
       <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        {statCard('Toplam Varlık', assets.length, Layout, 'zinc')}
-        {statCard('Kritik Stok', criticalCount, ShieldAlert, 'red')}
+        {statCard('Toplam Varlık', assets.length, Layout, 'teal')}
+        {statCard('Kritik Stok', criticalCount, ShieldAlert, 'coral')}
         {statCard('Yaklaşan Bakım', maintenance.yaklasan, Clock, 'amber')}
-        {statCard('Geciken Bakım', maintenance.gecmis, AlertCircle, 'red')}
+        {statCard('Geciken Bakım', maintenance.gecmis, AlertCircle, 'coral')}
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -93,15 +94,19 @@ export default function DashboardPage() {
 }
 
 function statCard(title, value, Icon, color) {
-  const iconClass = color === 'red' ? 'bg-red-50 text-red-600' : color === 'amber' ? 'bg-amber-50 text-amber-700' : 'bg-zinc-100 text-zinc-800';
+  const iconClass = color === 'coral'
+    ? 'bg-rose-50 text-rose-600 ring-1 ring-inset ring-rose-100'
+    : color === 'amber'
+      ? 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-100'
+      : 'bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-100';
   return (
-    <div className="card p-4 sm:p-5">
+    <div className="card p-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-22px_rgba(16,54,49,0.35)] sm:p-5">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="truncate text-xs font-semibold text-zinc-500 sm:text-sm">{title}</p>
-          <h3 className="mt-1 text-2xl font-black tracking-tight text-zinc-950 sm:text-3xl">{value}</h3>
+          <h3 className="mt-2 text-2xl font-black tracking-tight text-zinc-950 sm:text-3xl">{value}</h3>
         </div>
-        <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11 ${iconClass}`}>
+        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl sm:h-11 sm:w-11 ${iconClass}`}>
           <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
         </div>
       </div>
