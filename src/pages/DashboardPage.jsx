@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Layout, ShieldAlert, Clock, Truck, AlertCircle, ArrowUpRight, Wrench } from 'lucide-react';
 import { maintenanceStatus, periodLabel, isCritical, formatDate, formatDateTime, MOVEMENT_LABELS } from '../lib/format.js';
 import { useAppContext } from '../context/AppContext';
+import AssetThumbnail from '../components/AssetThumbnail';
 
 export default function DashboardPage() {
   const { db } = useAppContext();
@@ -72,7 +73,14 @@ export default function DashboardPage() {
                   return (
                     <tr key={m.id}>
                       <td className="whitespace-nowrap text-zinc-500">{formatDate(m.tarih)}</td>
-                      <td className="font-semibold text-zinc-900">{asset ? asset.ad : '—'}</td>
+                      <td>
+                        {asset ? (
+                          <div className="flex items-center gap-2.5">
+                            <AssetThumbnail asset={asset} className="h-10 w-10 shrink-0" />
+                            <span className="font-semibold text-zinc-900">{asset.ad}</span>
+                          </div>
+                        ) : '—'}
+                      </td>
                       <td><span className={`rounded-full px-2.5 py-1 text-xs font-bold ${typeClass}`}>{MOVEMENT_LABELS[m.tip] || m.tip}</span></td>
                       <td className="font-mono font-bold">{m.miktar}</td>
                       <td className="text-zinc-500">{m.kullanici}</td>
@@ -127,8 +135,12 @@ export default function DashboardPage() {
                 to={`/varlik/${asset.id}`}
                 className="rounded-2xl border border-zinc-200/80 bg-[linear-gradient(145deg,#fafafa,#f4f4f5)] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:bg-white hover:shadow-[0_14px_30px_-20px_rgba(24,24,27,0.32)]"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <p className="truncate text-sm font-bold text-zinc-900">{asset.ad}</p>
+                <div className="flex items-start gap-3">
+                  <AssetThumbnail asset={asset} className="h-12 w-12 shrink-0" />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-bold text-zinc-900">{asset.ad}</p>
+                    <p className="mt-1 text-xs text-zinc-500">{asset.kod}</p>
+                  </div>
                   <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${status.kind === 'gecikmiş' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-800'}`}>
                     {status.label}
                   </span>

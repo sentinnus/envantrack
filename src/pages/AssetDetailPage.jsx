@@ -6,6 +6,7 @@ import QRCodeCard from '../components/QRCodeCard';
 import { formatDate, formatDateTime, timeAgo, maintenanceStatus, periodLabel, isCritical } from '../lib/format.js';
 import { assetDetailUrl } from '../lib/qr.js';
 import { useAppContext } from '../context/AppContext';
+import AssetThumbnail from '../components/AssetThumbnail';
 
 export default function AssetDetailPage() {
   const { id } = useParams();
@@ -152,9 +153,12 @@ export default function AssetDetailPage() {
   return (
     <div className="min-h-screen bg-slate-100 py-6 px-4 sm:px-6 lg:px-8">
       <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-navy-900">{asset.ad}</h1>
-          <p className="text-slate-500 text-sm">{asset.kod} · {asset.kategori}</p>
+        <div className="flex items-center gap-3">
+          <AssetThumbnail asset={asset} className="h-16 w-16 shrink-0" />
+          <div>
+            <h1 className="text-2xl font-bold text-navy-900">{asset.ad}</h1>
+            <p className="text-slate-500 text-sm">{asset.kod} · {asset.kategori}</p>
+          </div>
         </div>
         <div className="flex items-center gap-2">
           <Link to="/varliklar" className="btn-secondary">← Geri</Link>

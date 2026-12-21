@@ -16,6 +16,7 @@ import { QRCodeCanvas } from 'qrcode.react';
 import { Html5Qrcode } from 'html5-qrcode';
 import { useAppContext } from '../context/AppContext';
 import { assetDetailUrl, assetIdFromQr } from '../lib/qr.js';
+import AssetThumbnail from '../components/AssetThumbnail';
 
 export default function QrCenterPage() {
   const navigate = useNavigate();
@@ -333,9 +334,12 @@ export default function QrCenterPage() {
                   </div>
 
                   <div className="mb-3 flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <h3 className="truncate text-sm font-bold text-zinc-950">{asset.ad}</h3>
-                      <p className="mt-1 font-mono text-xs font-bold text-zinc-500">{asset.kod}</p>
+                    <div className="flex min-w-0 gap-2.5">
+                      <AssetThumbnail asset={asset} className="h-12 w-12 shrink-0" />
+                      <div className="min-w-0">
+                        <h3 className="truncate text-sm font-bold text-zinc-950">{asset.ad}</h3>
+                        <p className="mt-1 font-mono text-xs font-bold text-zinc-500">{asset.kod}</p>
+                      </div>
                     </div>
                     <span className="shrink-0 rounded-full bg-zinc-100 px-2 py-1 text-[10px] font-bold text-zinc-600">{asset.kategori}</span>
                   </div>

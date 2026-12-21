@@ -2,6 +2,20 @@ import { todayISO } from '../lib/format.js';
 
 const TODAY = todayISO();
 
+const ASSET_PHOTOS = {
+  'Üretim Makinesi': '/envantrack/assets/thumbnails/production.svg',
+  'Araç & Ekipman': '/envantrack/assets/thumbnails/vehicle.svg',
+  'Elektrik & Enerji': '/envantrack/assets/thumbnails/power.svg',
+  'Sağlık & Medikal': '/envantrack/assets/thumbnails/medical.svg',
+  'Depo & Lojistik': '/envantrack/assets/thumbnails/logistics.svg',
+  'Ağ & IT': '/envantrack/assets/thumbnails/it.svg',
+  'Diğer': '/envantrack/assets/thumbnails/other.svg'
+};
+
+function withPhoto(asset) {
+  return { ...asset, foto: ASSET_PHOTOS[asset.kategori] || ASSET_PHOTOS['Diğer'] };
+}
+
 function dateOffset(days) {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
@@ -284,7 +298,7 @@ export function seedIfEmpty(db) {
   let changed = false;
   if (!db.assets || db.assets.length === 0) {
     db.assets = SEED_ASSETS.map((a) => ({
-      ...a,
+      ...withPhoto(a),
       createdAt: TODAY,
       updatedAt: TODAY
     }));

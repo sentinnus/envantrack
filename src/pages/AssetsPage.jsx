@@ -5,6 +5,7 @@ import AssetFormDialog from '../components/AssetFormDialog';
 import ConfirmDialog from '../components/ConfirmDialog';
 import { isCritical, CATEGORIES, STATUS_OPTIONS } from '../lib/format.js';
 import { useAppContext } from '../context/AppContext';
+import AssetThumbnail from '../components/AssetThumbnail';
 
 export default function AssetsPage({ newAsset = false, editMode = false }) {
   const navigate = useNavigate();
@@ -152,10 +153,13 @@ export default function AssetsPage({ newAsset = false, editMode = false }) {
         ) : assets.map((asset) => (
           <article key={asset.id} className="card p-4">
             <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="font-mono text-xs font-bold text-zinc-500">{asset.kod}</p>
-                <h2 className="mt-1 break-words font-bold text-zinc-950">{asset.ad}</h2>
-                <p className="mt-1 text-xs text-zinc-500">{asset.kategori}</p>
+              <div className="flex min-w-0 gap-3">
+                <AssetThumbnail asset={asset} className="h-14 w-14 shrink-0" />
+                <div className="min-w-0">
+                  <p className="font-mono text-xs font-bold text-zinc-500">{asset.kod}</p>
+                  <h2 className="mt-1 break-words font-bold text-zinc-950">{asset.ad}</h2>
+                  <p className="mt-1 text-xs text-zinc-500">{asset.kategori}</p>
+                </div>
               </div>
               <span className={`status-dot shrink-0 ${asset.durum === 'aktif' ? 'bg-emerald-50 text-emerald-700 before:bg-emerald-500' : asset.durum === 'bakımda' ? 'bg-amber-50 text-amber-700 before:bg-amber-500' : asset.durum === 'arızalı' ? 'bg-red-50 text-red-700 before:bg-red-500' : 'bg-zinc-100 text-zinc-600 before:bg-zinc-400'}`}>{asset.durum}</span>
             </div>
@@ -192,7 +196,12 @@ export default function AssetsPage({ newAsset = false, editMode = false }) {
             ) : assets.map((asset) => (
               <tr key={asset.id}>
                 <td className="font-mono text-xs font-bold text-zinc-500">{asset.kod}</td>
-                <td className="font-bold text-zinc-950">{asset.ad}</td>
+                <td>
+                  <div className="flex items-center gap-2.5">
+                    <AssetThumbnail asset={asset} className="h-10 w-10 shrink-0" />
+                    <span className="font-bold text-zinc-950">{asset.ad}</span>
+                  </div>
+                </td>
                 <td className="text-zinc-600">{asset.kategori}</td>
                 <td className="text-zinc-600">{asset.konum}</td>
                 <td className="text-zinc-600">{asset.zimmetSahibi}</td>

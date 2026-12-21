@@ -66,6 +66,20 @@ export default function ProjectPage() {
             EnvanTrack; varlık, stok ve bakım kayıtlarını tek yerde toplamayı hedefleyen web tabanlı bir envanter yönetimi projesidir.
             Varlıkların konumu, durumu, sorumlusu ve işlem geçmişi izlenir; bakım ve kritik stok süreçleri görünür hale getirilir.
           </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-3">
+              <p className="text-lg font-black text-zinc-950">15</p>
+              <p className="text-xs text-zinc-500">Demo varlık kartı</p>
+            </div>
+            <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-3">
+              <p className="text-lg font-black text-zinc-950">QR</p>
+              <p className="text-xs text-zinc-500">Varlığa hızlı erişim</p>
+            </div>
+            <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-3">
+              <p className="text-lg font-black text-zinc-950">Bakım</p>
+              <p className="text-xs text-zinc-500">Plan ve kontrol geçmişi</p>
+            </div>
+          </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
             {[
               ['Tek merkez', 'Varlık ve stok görünürlüğü'],

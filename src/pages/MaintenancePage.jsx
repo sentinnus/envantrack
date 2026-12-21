@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, CheckCircle2, ListChecks, X, Wrench, ClipboardList } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
+import AssetThumbnail from '../components/AssetThumbnail';
 import {
   DEFAULT_CHECKLIST,
   normalizePeriod,
@@ -211,18 +212,23 @@ export default function MaintenancePage() {
               <div key={asset.id} className="card p-4 sm:p-5">
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Link to={`/varlik/${asset.id}`} className="text-base font-bold text-zinc-950 hover:underline">
-                        {asset.ad}
-                      </Link>
-                      <span className="font-mono text-xs font-bold text-zinc-400">{asset.kod}</span>
-                      <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${statusBadgeClass(st.kind)}`}>
-                        {st.label}
-                      </span>
+                    <div className="mb-3 flex items-center gap-3">
+                      <AssetThumbnail asset={asset} className="h-14 w-14 shrink-0" />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Link to={`/varlik/${asset.id}`} className="text-base font-bold text-zinc-950 hover:underline">
+                            {asset.ad}
+                          </Link>
+                          <span className="font-mono text-xs font-bold text-zinc-400">{asset.kod}</span>
+                          <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${statusBadgeClass(st.kind)}`}>
+                            {st.label}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs text-zinc-500">
+                          {asset.kategori} · {asset.konum} · Zimmet: {asset.zimmetSahibi || '—'}
+                        </p>
+                      </div>
                     </div>
-                    <p className="mt-1 text-xs text-zinc-500">
-                      {asset.kategori} · {asset.konum} · Zimmet: {asset.zimmetSahibi || '—'}
-                    </p>
 
                     <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-zinc-600">
                       <span>Son bakım: <b className="text-zinc-900">{formatDate(asset.sonBakim)}</b></span>

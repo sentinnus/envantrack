@@ -13,7 +13,8 @@ export default function AssetFormDialog({ isOpen, onClose, onSave, asset }) {
     minStok: asset?.minStok?.toString() || '',
     durum: asset?.durum || 'aktif',
     sonBakim: asset?.sonBakim || '',
-    periyot: asset?.periyot || 'aylık'
+    periyot: asset?.periyot || 'aylık',
+    foto: asset?.foto || ''
   });
 
   React.useEffect(() => {
@@ -28,7 +29,8 @@ export default function AssetFormDialog({ isOpen, onClose, onSave, asset }) {
       minStok: asset?.minStok?.toString() || '',
       durum: asset?.durum || 'aktif',
       sonBakim: asset?.sonBakim || '',
-      periyot: asset?.periyot || 'aylık'
+      periyot: asset?.periyot || 'aylık',
+      foto: asset?.foto || ''
     });
   }, [isOpen, asset]);
 
@@ -157,6 +159,16 @@ export default function AssetFormDialog({ isOpen, onClose, onSave, asset }) {
                   <option key={p.id} value={p.id}>{p.label}</option>
                 ))}
               </select>
+            </div>
+            <div className="col-span-2">
+              <label className="input-label">Fotoğraf Bağlantısı</label>
+              <input
+                type="url"
+                className="field"
+                placeholder="https://..."
+                value={form.foto}
+                onChange={(e) => setForm({ ...form, foto: e.target.value })}
+              />
             </div>
           </div>
           <div className="mt-8 flex justify-end gap-3">
