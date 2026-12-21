@@ -125,7 +125,7 @@ export default function DashboardPage() {
               <Link
                 key={asset.id}
                 to={`/varlik/${asset.id}`}
-                className="rounded-xl border border-zinc-200 bg-zinc-50/60 p-4 transition hover:border-zinc-400 hover:bg-white"
+                className="rounded-2xl border border-zinc-200/80 bg-[linear-gradient(145deg,#fafafa,#f4f4f5)] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:bg-white hover:shadow-[0_14px_30px_-20px_rgba(24,24,27,0.32)]"
               >
                 <div className="flex items-start justify-between gap-2">
                   <p className="truncate text-sm font-bold text-zinc-900">{asset.ad}</p>
@@ -154,7 +154,7 @@ function statCard(title, value, Icon, tone = 'neutral') {
       : 'bg-zinc-100 text-zinc-800';
 
   return (
-    <div className="card p-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-22px_rgba(24,24,27,0.32)] sm:p-5">
+    <div className="dashboard-stat card p-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-22px_rgba(24,24,27,0.32)] sm:p-5">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="truncate text-xs font-semibold text-zinc-500 sm:text-sm">{title}</p>
