@@ -1,4 +1,4 @@
-import { seedIfEmpty } from './seed.js';
+import { refreshUntouchedLegacyDemo, seedIfEmpty } from './seed.js';
 
 const DB_KEY = 'envantrack_v2';
 
@@ -24,6 +24,11 @@ export const storage = {
       db = { assets: [], movements: [], maintenance: [], checklists: {} };
     }
     if (!db.checklists) db.checklists = {};
+    const refreshedDemo = refreshUntouchedLegacyDemo(db);
+    if (refreshedDemo) {
+      this.write(refreshedDemo);
+      return refreshedDemo;
+    }
     const seeded = seedIfEmpty(db);
     if (seeded) {
       this.write(seeded);

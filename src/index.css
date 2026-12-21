@@ -4,13 +4,13 @@
 
 :root {
   color-scheme: light;
-  --ink: #192f33;
-  --muted: #687d77;
-  --line: #d9e3df;
+  --ink: #18181b;
+  --muted: #71717a;
+  --line: #e4e4e7;
   --surface: #ffffff;
-  --canvas: #f3f7f5;
-  --brand: #145c5d;
-  --brand-strong: #103f49;
+  --canvas: #f4f4f5;
+  --brand: #18181b;
+  --brand-strong: #3f3f46;
 }
 
 html,
@@ -23,8 +23,8 @@ body {
   @apply text-zinc-900;
   margin: 0;
   background:
-    radial-gradient(circle at 90% 0%, rgba(52, 144, 121, 0.1), transparent 30rem),
-    radial-gradient(circle at 0% 40%, rgba(68, 128, 147, 0.055), transparent 28rem),
+    radial-gradient(circle at 90% 0%, rgba(24, 24, 27, 0.045), transparent 30rem),
+    radial-gradient(circle at 0% 40%, rgba(63, 63, 70, 0.025), transparent 28rem),
     var(--canvas);
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -32,12 +32,12 @@ body {
 }
 
 ::selection {
-  color: #10262e;
-  background: #c9eee0;
+  color: #ffffff;
+  background: #52525b;
 }
 
 :focus-visible {
-  outline: 3px solid rgba(40, 139, 120, 0.42);
+  outline: 3px solid rgba(63, 63, 70, 0.38);
   outline-offset: 2px;
 }
 
@@ -46,7 +46,7 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #a8bbb3;
+  background: #a1a1aa;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-track {
@@ -60,7 +60,7 @@ body {
   @apply border-zinc-300;
 }
 .field:focus {
-  @apply border-teal-700 ring-4 ring-teal-700/10;
+  @apply border-zinc-900 ring-4 ring-zinc-900/10;
 }
 
 .btn {
@@ -72,11 +72,11 @@ body {
   background: linear-gradient(135deg, var(--brand), var(--brand-strong));
 }
 .btn-primary:hover {
-  background: linear-gradient(135deg, #176b68, #124d57);
+  background: linear-gradient(135deg, #27272a, #52525b);
 }
 
 .btn-secondary {
-  @apply btn border border-zinc-200 bg-white text-zinc-800 shadow-sm hover:border-teal-200 hover:bg-teal-50/60;
+  @apply btn border border-zinc-200 bg-white text-zinc-800 shadow-sm hover:border-zinc-300 hover:bg-zinc-50;
 }
 
 .btn-danger {
@@ -84,7 +84,7 @@ body {
 }
 
 .btn-ghost {
-  @apply btn text-zinc-600 hover:bg-teal-50 hover:text-teal-900;
+  @apply btn text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950;
 }
 
 .btn-amber {
@@ -96,7 +96,7 @@ body {
 }
 
 .card {
-  @apply rounded-2xl border border-zinc-200/90 bg-white shadow-[0_10px_32px_-20px_rgba(16,54,49,0.24)];
+  @apply rounded-2xl border border-zinc-200/90 bg-white shadow-[0_10px_32px_-20px_rgba(24,24,27,0.22)];
 }
 
 .page-shell {
@@ -124,7 +124,7 @@ body {
 }
 
 .data-table thead {
-  @apply bg-teal-50/70 text-left text-[11px] uppercase tracking-[0.08em] text-zinc-500;
+  @apply bg-zinc-50 text-left text-[11px] uppercase tracking-[0.08em] text-zinc-500;
 }
 
 .data-table th {
@@ -140,7 +140,7 @@ body {
 }
 
 .data-table tbody tr:hover {
-  @apply bg-teal-50/35;
+  @apply bg-zinc-50/70;
 }
 
 .data-table tbody tr:last-child td {

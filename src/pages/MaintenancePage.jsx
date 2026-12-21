@@ -4,6 +4,7 @@ import { Plus, CheckCircle2, ListChecks, X, Wrench, ClipboardList } from 'lucide
 import { useAppContext } from '../context/AppContext';
 import {
   DEFAULT_CHECKLIST,
+  normalizePeriod,
   periodLabel,
   periodDays,
   maintenanceStatus,
@@ -21,8 +22,8 @@ const FILTERS = [
 ];
 
 function statusBadgeClass(kind) {
-  if (kind === 'gecikmis') return 'bg-red-50 text-red-700';
-  if (kind === 'yaklasildi') return 'bg-amber-50 text-amber-700';
+  if (kind === 'gecikmiş') return 'bg-red-50 text-red-700';
+  if (kind === 'yaklaşıldı') return 'bg-amber-50 text-amber-700';
   if (kind === 'tamam') return 'bg-emerald-50 text-emerald-700';
   return 'bg-zinc-100 text-zinc-600';
 }
@@ -32,7 +33,7 @@ export default function MaintenancePage() {
   const [filter, setFilter] = useState('all');
   const [showAdd, setShowAdd] = useState(false);
   const [toast, setToast] = useState('');
-  const [plan, setPlan] = useState({ assetId: '', periyot: 'aylik', sonBakim: todayISO() });
+  const [plan, setPlan] = useState({ assetId: '', periyot: 'aylık', sonBakim: todayISO() });
 
   const assets = useMemo(() => db.assets || [], [db]);
   const checklists = db.checklists || {};
@@ -50,10 +51,10 @@ export default function MaintenancePage() {
 
   const filtered = assets.filter((asset) => {
     const st = maintenanceStatus(asset);
-    if (filter === 'gecikmis') return st.kind === 'gecikmis';
-    if (filter === 'yaklasan') return st.kind === 'yaklasildi';
-    if (filter === 'haftalik') return asset.periyot === 'haftalik';
-    if (filter === 'aylik') return asset.periyot === 'aylik';
+    if (filter === 'gecikmis') return st.kind === 'gecikmiş';
+    if (filter === 'yaklasan') return st.kind === 'yaklaşıldı';
+    if (filter === 'haftalik') return normalizePeriod(asset.periyot) === 'haftalık';
+    if (filter === 'aylik') return normalizePeriod(asset.periyot) === 'aylık';
     return true;
   });
 
@@ -82,7 +83,7 @@ export default function MaintenancePage() {
         id: uid(),
         assetId: asset.id,
         tarih: today,
-        periyot: asset.periyot || 'aylik',
+        periyot: normalizePeriod(asset.periyot || 'aylık'),
         tamamlandi: true,
         notlar: note
       }
@@ -133,7 +134,7 @@ export default function MaintenancePage() {
     const saved = await saveDb({ ...db, assets: nextAssets });
     if (!saved) return;
     setShowAdd(false);
-    setPlan({ assetId: '', periyot: 'aylik', sonBakim: todayISO() });
+    setPlan({ assetId: '', periyot: 'aylık', sonBakim: todayISO() });
     setToast('Bakım planı kaydedildi.');
   };
 
@@ -162,10 +163,10 @@ export default function MaintenancePage() {
         {FILTERS.map((item) => {
           const count = assets.filter((asset) => {
             const st = maintenanceStatus(asset);
-            if (item.id === 'gecikmis') return st.kind === 'gecikmis';
-            if (item.id === 'yaklasan') return st.kind === 'yaklasildi';
-            if (item.id === 'haftalik') return asset.periyot === 'haftalik';
-            if (item.id === 'aylik') return asset.periyot === 'aylik';
+            if (item.id === 'gecikmis') return st.kind === 'gecikmiş';
+            if (item.id === 'yaklasan') return st.kind === 'yaklaşıldı';
+            if (item.id === 'haftalik') return normalizePeriod(asset.periyot) === 'haftalık';
+            if (item.id === 'aylik') return normalizePeriod(asset.periyot) === 'aylık';
             return true;
           }).length;
           const active = filter === item.id;
@@ -308,7 +309,7 @@ export default function MaintenancePage() {
           <p className="py-6 text-center text-sm text-zinc-400">Henüz bakım kaydı yok.</p>
         ) : (
           <div className="space-y-2">
-            {logs.slice(0, 8).map((log) => {
+            {logs.slice(0, 7).map((log) => {
               const asset = assets.find((a) => a.id === log.assetId);
               return (
                 <div key={log.id} className="flex flex-col gap-1 rounded-xl border border-zinc-100 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between">
@@ -371,8 +372,8 @@ export default function MaintenancePage() {
                   value={plan.periyot}
                   onChange={(event) => setPlan({ ...plan, periyot: event.target.value })}
                 >
-                  <option value="haftalik">Haftalık</option>
-                  <option value="aylik">Aylık</option>
+                  <option value="haftalık">Haftalık</option>
+                  <option value="aylık">Aylık</option>
                 </select>
               </div>
               <div>

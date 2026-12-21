@@ -41,13 +41,19 @@ export function defaultChecklist() {
 }
 
 export function periodDays(periyot) {
-  const p = PERIODS.find((x) => x.id === periyot);
+  const p = PERIODS.find((x) => x.id === normalizePeriod(periyot));
   return p ? p.intervalDays : 7;
 }
 
 export function periodLabel(periyot) {
-  const p = PERIODS.find((x) => x.id === periyot);
+  const p = PERIODS.find((x) => x.id === normalizePeriod(periyot));
   return p ? p.label : periyot;
+}
+
+export function normalizePeriod(periyot) {
+  if (periyot === 'haftalik') return 'haftalık';
+  if (periyot === 'aylik') return 'aylık';
+  return periyot;
 }
 
 export function startOfToday() {
