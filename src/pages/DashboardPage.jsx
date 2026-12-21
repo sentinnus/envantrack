@@ -12,7 +12,7 @@ export default function DashboardPage() {
   const maintenance = maintenanceStatusLogic(assets);
   const sonHareketler = [...movements]
     .sort((a, b) => String(b.tarih || '').localeCompare(String(a.tarih || '')))
-    .slice(0, 7);
+    .slice(0, 15);
   const maintenancePreview = assets
     .map((asset) => ({ asset, status: maintenanceStatus(asset) }))
     .filter(({ status }) => status.kind === 'gecikmiş' || status.kind === 'yaklaşıldı')

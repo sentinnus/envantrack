@@ -309,7 +309,7 @@ export default function MaintenancePage() {
           <p className="py-6 text-center text-sm text-zinc-400">Henüz bakım kaydı yok.</p>
         ) : (
           <div className="space-y-2">
-            {logs.slice(0, 7).map((log) => {
+            {logs.slice(0, 15).map((log) => {
               const asset = assets.find((a) => a.id === log.assetId);
               return (
                 <div key={log.id} className="flex flex-col gap-1 rounded-xl border border-zinc-100 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between">
