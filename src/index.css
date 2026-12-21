@@ -11,14 +11,6 @@
   --canvas: #e9e9ec;
   --brand: #18181b;
   --brand-strong: #3f3f46;
-  --surface-bubbles:
-    radial-gradient(ellipse 34px 20px at 12% 18%, rgba(212, 212, 216, 0.62) 0%, rgba(212, 212, 216, 0.22) 70%, transparent 100%),
-    radial-gradient(ellipse 18px 27px at 82% 13%, rgba(212, 212, 216, 0.5) 0%, rgba(212, 212, 216, 0.16) 72%, transparent 100%),
-    radial-gradient(ellipse 43px 27px at 94% 59%, rgba(212, 212, 216, 0.44) 0%, rgba(212, 212, 216, 0.12) 76%, transparent 100%),
-    radial-gradient(ellipse 25px 16px at 46% 88%, rgba(212, 212, 216, 0.5) 0%, rgba(212, 212, 216, 0.14) 72%, transparent 100%),
-    radial-gradient(ellipse 12px 18px at 27% 67%, rgba(212, 212, 216, 0.42) 0%, rgba(212, 212, 216, 0.12) 72%, transparent 100%),
-    radial-gradient(circle at 67% 38%, rgba(212, 212, 216, 0.48) 0 8px, transparent 10px),
-    radial-gradient(ellipse 21px 12px at 8% 83%, rgba(212, 212, 216, 0.4) 0%, transparent 100%);
 }
 
 html,
@@ -30,10 +22,7 @@ body,
 body {
   @apply text-zinc-900;
   margin: 0;
-  background:
-    radial-gradient(ellipse at 12% 8%, rgba(113, 113, 122, 0.34), transparent 34rem),
-    radial-gradient(ellipse at 92% 38%, rgba(244, 244, 245, 0.62), transparent 38rem),
-    linear-gradient(135deg, #c4c4ca 0%, #dedee2 46%, #c9c9cf 100%);
+  background: #3f3f46 url("./assets/gray-wave-background.svg") center / cover fixed;
   background-attachment: fixed;
   font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -106,9 +95,7 @@ body {
 
 .card {
   @apply rounded-[22px] border border-zinc-200/80 bg-white shadow-[0_14px_38px_-26px_rgba(24,24,27,0.28)];
-  background-image:
-    var(--surface-bubbles),
-    linear-gradient(145deg, #ffffff 0%, #ffffff 48%, #fafafa 100%);
+  background-image: linear-gradient(145deg, #ffffff 0%, #ffffff 68%, #fafafa 100%);
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
@@ -166,9 +153,7 @@ body {
 
 .table-shell {
   @apply overflow-x-auto rounded-2xl border border-zinc-200 bg-white;
-  background-image:
-    var(--surface-bubbles),
-    linear-gradient(145deg, #ffffff 0%, #ffffff 55%, #fafafa 100%);
+  background-image: linear-gradient(145deg, #ffffff 0%, #ffffff 72%, #fafafa 100%);
 }
 
 .data-table {
@@ -211,19 +196,6 @@ body {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-}
-
-.dashboard-stat::after {
-  position: absolute;
-  z-index: -1;
-  top: -2.5rem;
-  right: -2rem;
-  width: 7rem;
-  height: 7rem;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(161, 161, 170, 0.13), transparent 70%);
-  content: "";
-  pointer-events: none;
 }
 
 .print-label {

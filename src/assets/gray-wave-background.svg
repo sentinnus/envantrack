@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f4f5"/>
+      <stop offset=".24" stop-color="#a1a1aa"/>
+      <stop offset=".62" stop-color="#52525b"/>
+      <stop offset="1" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="light-wave" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fafafa"/>
+      <stop offset="1" stop-color="#71717a"/>
+    </linearGradient>
+    <linearGradient id="dark-wave" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#18181b"/>
+      <stop offset="1" stop-color="#52525b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#base)"/>
+  <path d="M0 115C206 170 309 344 565 363c290 22 427-192 695-157 128 17 229 81 340 102v190c-142-24-242-96-372-106-262-20-404 189-680 171C291 545 178 384 0 335Z" fill="url(#light-wave)" opacity=".72"/>
+  <path d="M0 326c187 49 311 210 541 221 289 15 432-195 704-174 142 11 234 83 355 101v191c-136-16-245-77-385-83-266-11-403 194-686 177C297 744 171 602 0 554Z" fill="#71717a" opacity=".66"/>
+  <path d="M0 545c183 49 308 187 526 200 286 18 438-171 700-151 149 11 252 73 374 90v194c-150-18-255-72-401-77-260-9-410 170-676 154C296 937 169 811 0 770Z" fill="url(#dark-wave)" opacity=".78"/>
+  <path d="M0 755c175 43 293 154 505 168 284 19 445-142 704-123 152 11 268 63 391 79v121H0Z" fill="#09090b" opacity=".78"/>
+</svg>

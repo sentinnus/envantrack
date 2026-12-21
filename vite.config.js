@@ -23,7 +23,7 @@ export default defineConfig({
         scope: './',
         orientation: 'portrait-primary',
         icons: [
-          { src: './favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }
+          { src: './brand-logo.png', sizes: '512x512', type: 'image/png', purpose: 'any' }
         ]
       }
     })

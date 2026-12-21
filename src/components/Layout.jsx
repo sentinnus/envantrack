@@ -4,6 +4,8 @@ import { Menu, Home, Package, Clock, QrCode, BookOpen, X } from 'lucide-react';
 import AuthControl from './AuthControl';
 import { useAppContext } from '../context/AppContext';
 
+const logoSrc = `${import.meta.env.BASE_URL}brand-logo.png`;
+
 export default function LayoutComponent() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const location = useLocation();
@@ -26,7 +28,7 @@ export default function LayoutComponent() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[linear-gradient(110deg,#09090b_0%,#18181b_58%,#27272a_100%)] text-white shadow-[0_8px_30px_-16px_rgba(0,0,0,0.62)] backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:px-8">
           <NavLink to="/" className="flex items-center gap-3" aria-label="EnvanTrack ana sayfa">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/30 bg-white text-sm font-black text-zinc-950 shadow-sm">E</div>
+            <img src={logoSrc} alt="" className="h-9 w-9 rounded-xl border border-white/25 bg-zinc-950 p-0.5 shadow-sm" />
             <div>
               <div className="text-[15px] font-bold leading-none tracking-tight">EnvanTrack</div>
               <div className="mt-1 text-[10px] font-medium uppercase tracking-[0.16em] text-zinc-400">Varlık Yönetimi</div>
@@ -69,7 +71,7 @@ export default function LayoutComponent() {
           <aside className="h-full w-[280px] max-w-[82vw] bg-white p-4 shadow-2xl" onClick={(event) => event.stopPropagation()}>
             <div className="mb-5 flex items-center justify-between border-b border-zinc-100 pb-4">
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950 text-sm font-bold text-white">E</div>
+                <img src={logoSrc} alt="" className="h-8 w-8 rounded-lg border border-zinc-700 bg-zinc-950 p-0.5" />
                 <span className="font-bold text-zinc-950">EnvanTrack</span>
               </div>
               <button type="button" className="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100" onClick={() => setMobileMenuOpen(false)}>
