@@ -1,0 +1,115 @@
+import React from 'react';
+import { Outlet, NavLink, useLocation } from 'react-router-dom';
+import { Menu, ChevronLeft, Home, Package, Clock, QrCode, X } from 'lucide-react';
+
+export default function LayoutComponent() {
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const location = useLocation();
+
+  const navItems = [
+    { to: '/', label: 'Ana Panel', icon: Home },
+    { to: '/varliklar', label: 'Varlıklar', icon: Package },
+    { to: '/bakim', label: 'Bakım', icon: Clock },
+    { to: '/qr', label: 'QR Merkezi', icon: QrCode }
+  ];
+
+  React.useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
+
+  return (
+    <div className="min-h-screen">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-zinc-950/95 text-white shadow-[0_8px_30px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:px-8">
+          <NavLink to="/" className="flex items-center gap-3" aria-label="EnvanTrack ana sayfa">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white text-sm font-black text-zinc-950 shadow-sm">E</div>
+            <div>
+              <div className="text-[15px] font-bold leading-none tracking-tight">EnvanTrack</div>
+              <div className="mt-1 text-[10px] font-medium uppercase tracking-[0.16em] text-zinc-400">Varlık Yönetimi</div>
+            </div>
+          </NavLink>
+
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Ana navigasyon">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) => `flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition ${isActive ? 'bg-white text-zinc-950' : 'text-zinc-400 hover:bg-white/10 hover:text-white'}`}
+              >
+                <item.icon className="h-4 w-4" />
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-zinc-300 transition hover:bg-white/10 hover:text-white md:hidden"
+            onClick={() => setMobileMenuOpen(true)}
+            title="Menüyü aç"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        </div>
+      </header>
+
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-[60] bg-black/45 backdrop-blur-sm md:hidden" onClick={() => setMobileMenuOpen(false)}>
+          <aside className="h-full w-[280px] max-w-[82vw] bg-white p-4 shadow-2xl" onClick={(event) => event.stopPropagation()}>
+            <div className="mb-5 flex items-center justify-between border-b border-zinc-100 pb-4">
+              <div className="flex items-center gap-2">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950 text-sm font-bold text-white">E</div>
+                <span className="font-bold text-zinc-950">EnvanTrack</span>
+              </div>
+              <button type="button" className="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100" onClick={() => setMobileMenuOpen(false)}>
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <nav className="space-y-1">
+              {navItems.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold ${isActive ? 'bg-zinc-950 text-white' : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950'}`}
+                >
+                  <item.icon className="h-5 w-5" />
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+          </aside>
+        </div>
+      )}
+
+      <main className="pt-16 md:pt-16">
+        <div className="mx-auto min-h-[calc(100vh-4rem)] max-w-[1600px]">
+          <Outlet />
+        </div>
+      </main>
+
+      <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-zinc-200 bg-white/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_30px_-20px_rgba(24,24,27,0.35)] backdrop-blur-xl md:hidden" aria-label="Mobil navigasyon">
+        <div className="mx-auto flex max-w-md justify-around">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              className={({ isActive }) => `flex min-w-[64px] flex-col items-center gap-1 rounded-xl px-2 py-1.5 transition ${isActive ? 'text-zinc-950' : 'text-zinc-400'}`}
+            >
+              {({ isActive }) => (
+                <>
+                  <span className={`flex h-7 w-10 items-center justify-center rounded-full ${isActive ? 'bg-zinc-950 text-white' : ''}`}>
+                    <item.icon className="h-4 w-4" />
+                  </span>
+                  <span className="text-[10px] font-bold">{item.label.replace(' Merkezi', '')}</span>
+                </>
+              )}
+            </NavLink>
+          ))}
+        </div>
+      </nav>
+    </div>
+  );
+}
