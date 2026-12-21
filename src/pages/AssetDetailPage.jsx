@@ -5,6 +5,7 @@ import { QRCodeCanvas } from 'qrcode.react';
 import QRCodeCard from '../components/QRCodeCard';
 import { storage } from '../services/storage.js';
 import { formatDate, formatDateTime, timeAgo, maintenanceStatus, periodLabel, isCritical } from '../lib/format.js';
+import { assetDetailUrl } from '../lib/qr.js';
 
 export default function AssetDetailPage() {
   const { id } = useParams();
@@ -339,8 +340,8 @@ export default function AssetDetailPage() {
           <div className="card p-6 h-fit">
             <h2 className="text-lg font-bold text-navy-900 mb-4">QR Kod</h2>
             <div className="flex flex-col items-center justify-center p-4 bg-white border border-slate-200 rounded-xl">
-              <QRCodeCanvas value={asset.qrData} size={160} level="H" />
-              <p className="mt-2 text-xs font-mono text-navy-600">{asset.qrData}</p>
+              <QRCodeCanvas value={assetDetailUrl(asset.id)} size={160} level="H" />
+              <p className="mt-2 break-all text-center text-xs font-mono text-navy-600">{asset.kod}</p>
               <button onClick={() => window.print()} className="mt-3 btn-secondary text-xs">
                 Etiket Yazdır
               </button>

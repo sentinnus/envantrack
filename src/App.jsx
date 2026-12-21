@@ -5,6 +5,7 @@ import AssetsPage from './pages/AssetsPage';
 import AssetDetailPage from './pages/AssetDetailPage';
 import MaintenancePage from './pages/MaintenancePage';
 import QrCenterPage from './pages/QrCenterPage';
+import ProjectPage from './pages/ProjectPage';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="/varlik/:id/duzenle" element={<AssetsPage editMode />} />
           <Route path="/bakim" element={<MaintenancePage />} />
           <Route path="/qr" element={<QrCenterPage />} />
+          <Route path="/proje" element={<ProjectPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

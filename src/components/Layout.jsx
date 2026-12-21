@@ -1,6 +1,6 @@
 import React from 'react';
 import { Outlet, NavLink, useLocation } from 'react-router-dom';
-import { Menu, ChevronLeft, Home, Package, Clock, QrCode, X } from 'lucide-react';
+import { Menu, Home, Package, Clock, QrCode, BookOpen, X } from 'lucide-react';
 
 export default function LayoutComponent() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
@@ -10,7 +10,8 @@ export default function LayoutComponent() {
     { to: '/', label: 'Ana Panel', icon: Home },
     { to: '/varliklar', label: 'Varlıklar', icon: Package },
     { to: '/bakim', label: 'Bakım', icon: Clock },
-    { to: '/qr', label: 'QR Merkezi', icon: QrCode }
+    { to: '/qr', label: 'QR Merkezi', icon: QrCode },
+    { to: '/proje', label: 'Proje', icon: BookOpen }
   ];
 
   React.useEffect(() => {

@@ -15,6 +15,7 @@ import {
 import { QRCodeCanvas } from 'qrcode.react';
 import { Html5Qrcode } from 'html5-qrcode';
 import { storage } from '../services/storage.js';
+import { assetDetailUrl, assetIdFromQr } from '../lib/qr.js';
 
 export default function QrCenterPage() {
   const navigate = useNavigate();
@@ -75,7 +76,10 @@ export default function QrCenterPage() {
 
   const handleDecoded = async (text) => {
     const code = String(text || '').trim();
-    const asset = assets.find((item) => item.qrData === code || item.kod === code);
+    const qrAssetId = assetIdFromQr(code);
+    const asset = assets.find((item) => (
+      item.id === qrAssetId || item.qrData === code || item.kod === code
+    ));
     await stopScan();
     if (asset) {
       navigate(`/varlik/${asset.id}`);
@@ -337,7 +341,7 @@ export default function QrCenterPage() {
                   </div>
 
                   <div data-qr-id={asset.id} className="flex justify-center rounded-xl border border-zinc-100 bg-zinc-50 p-3">
-                    <QRCodeCanvas value={asset.qrData || asset.kod} size={140} level="M" includeMargin />
+                    <QRCodeCanvas value={assetDetailUrl(asset.id)} size={140} level="M" includeMargin />
                   </div>
 
                   <p className="mt-3 text-center text-xs text-zinc-500">{asset.konum}</p>
