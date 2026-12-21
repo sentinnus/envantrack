@@ -8,7 +8,7 @@
   --muted: #71717a;
   --line: #e7e7ea;
   --surface: #ffffff;
-  --canvas: #f7f7f8;
+  --canvas: #e9e9ec;
   --brand: #18181b;
   --brand-strong: #3f3f46;
 }
@@ -23,9 +23,10 @@ body {
   @apply text-zinc-900;
   margin: 0;
   background:
-    radial-gradient(circle at 92% 0%, rgba(24, 24, 27, 0.055), transparent 32rem),
-    radial-gradient(circle at 0% 34%, rgba(63, 63, 70, 0.03), transparent 30rem),
-    var(--canvas);
+    radial-gradient(ellipse at 12% 8%, rgba(161, 161, 170, 0.34), transparent 34rem),
+    radial-gradient(ellipse at 92% 38%, rgba(212, 212, 216, 0.58), transparent 38rem),
+    linear-gradient(135deg, #e4e4e7 0%, #f4f4f5 46%, #e7e7e9 100%);
+  background-attachment: fixed;
   font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -97,6 +98,7 @@ body {
 
 .card {
   @apply rounded-[22px] border border-zinc-200/80 bg-white shadow-[0_14px_38px_-26px_rgba(24,24,27,0.28)];
+  background: linear-gradient(145deg, #ffffff 0%, #ffffff 48%, #fafafa 100%);
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
@@ -154,6 +156,7 @@ body {
 
 .table-shell {
   @apply overflow-x-auto rounded-2xl border border-zinc-200 bg-white;
+  background: linear-gradient(145deg, #ffffff 0%, #ffffff 55%, #fafafa 100%);
 }
 
 .data-table {
