@@ -44,6 +44,29 @@ const legalSources = [
   }
 ];
 
+const teamMembers = [
+  {
+    name: 'İlayda Düşerge',
+    role: 'Pazar araştırması',
+    contribution: 'Rakip incelemesi, anket ve satış kanalları'
+  },
+  {
+    name: 'Yağmur Can Albayrak',
+    role: 'Finansal ve hukuki araştırma',
+    contribution: 'Başlangıç bütçesi, gelir-gider dengesi ve mevzuat analizi'
+  },
+  {
+    name: 'Alihan Ataş',
+    role: 'Proje koordinasyonu ve iş fikri',
+    contribution: 'İş fikri, hedef müşteri ve alternatif fikir analizi'
+  },
+  {
+    name: 'Arda Işık',
+    role: 'Teknik analiz, rapor düzeni ve risk',
+    contribution: 'Teknik mimari, canlı web prototipi, risk ve son düzenleme'
+  }
+];
+
 export default function ProjectPage() {
   const { backendConfigured } = useAppContext();
 
@@ -168,14 +191,14 @@ export default function ProjectPage() {
 
         <section className="card p-5 sm:p-6 lg:col-span-2">
           <h2 className="text-lg font-bold text-zinc-950">Ekip çalışması</h2>
-          <p className="mt-2 text-sm leading-6 text-zinc-600">
-            Proje görevleri; iş fikri ve pazar araştırması, teknik araştırma, finansal ve hukuki araştırma,
-            rapor düzeni ve risk analizi başlıklarında yürütülmektedir. Bu sunumda teknik araştırma,
-            rapor düzeni ve risk değerlendirmesi öne çıkarılmıştır.
-          </p>
-          <div className="mt-4 flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-xs leading-5 text-emerald-900">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>Grup isimleri ve bireysel katkılar, ekip onayıyla tamamlandıktan sonra eklenmelidir.</span>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {teamMembers.map((member) => (
+              <article key={member.name} className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+                <h3 className="font-bold text-zinc-950">{member.name}</h3>
+                <p className="mt-1 text-xs font-semibold text-zinc-500">{member.role}</p>
+                <p className="mt-2 text-xs leading-5 text-zinc-600">{member.contribution}</p>
+              </article>
+            ))}
           </div>
         </section>
 
