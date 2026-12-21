@@ -15,7 +15,7 @@ import {
 import { QRCodeCanvas } from 'qrcode.react';
 import { Html5Qrcode } from 'html5-qrcode';
 import { useAppContext } from '../context/AppContext';
-import { assetDetailUrl, assetIdFromQr } from '../lib/qr.js';
+import { assetDetailUrl, assetMaintenanceUrl, assetIdFromQr } from '../lib/qr.js';
 import AssetThumbnail from '../components/AssetThumbnail';
 
 export default function QrCenterPage() {
@@ -83,7 +83,7 @@ export default function QrCenterPage() {
     ));
     await stopScan();
     if (asset) {
-      navigate(`/varlik/${asset.id}`);
+      navigate(`/bakim?varlik=${encodeURIComponent(asset.id)}`);
     } else {
       setScanMessage(`"${code}" koduyla eşleşen varlık bulunamadı.`);
     }
@@ -345,7 +345,7 @@ export default function QrCenterPage() {
                   </div>
 
                   <div data-qr-id={asset.id} className="flex justify-center rounded-xl border border-zinc-100 bg-zinc-50 p-3">
-                    <QRCodeCanvas value={assetDetailUrl(asset.id)} size={140} level="M" includeMargin />
+                    <QRCodeCanvas value={assetMaintenanceUrl(asset.id)} size={140} level="M" includeMargin />
                   </div>
 
                   <p className="mt-3 text-center text-xs text-zinc-500">{asset.konum}</p>

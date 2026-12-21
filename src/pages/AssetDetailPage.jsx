@@ -1,16 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Eye, Edit, Trash2, Plus, Minus, Clock, Save } from 'lucide-react';
 import { QRCodeCanvas } from 'qrcode.react';
 import QRCodeCard from '../components/QRCodeCard';
 import { formatDate, formatDateTime, timeAgo, maintenanceStatus, periodLabel, isCritical } from '../lib/format.js';
-import { assetDetailUrl } from '../lib/qr.js';
+import { assetMaintenanceUrl } from '../lib/qr.js';
 import { useAppContext } from '../context/AppContext';
 import AssetThumbnail from '../components/AssetThumbnail';
 
 export default function AssetDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const maintenanceFocus = searchParams.get('gorunum') === 'bakim';
   const { db, isEditor, saveDb } = useAppContext();
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState({});
@@ -33,6 +35,17 @@ export default function AssetDetailPage() {
       });
     }
   }, [editing, asset]);
+
+  useEffect(() => {
+    if (!maintenanceFocus || !asset) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById('asset-maintenance-card')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }, 180);
+    return () => window.clearTimeout(timer);
+  }, [maintenanceFocus, asset]);
 
   if (!asset) {
     return (
@@ -160,6 +173,22 @@ export default function AssetDetailPage() {
             <p className="text-slate-500 text-sm">{asset.kod} · {asset.kategori}</p>
           </div>
         </div>
+
+        {maintenanceFocus && (
+          <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 shadow-sm">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white">
+                <Clock className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-sm font-black text-amber-950">QR ile açılan bakım bilgisi</p>
+                <p className="mt-1 text-xs leading-5 text-amber-900">
+                  {asset.ad} · Son bakım: {formatDate(asset.sonBakim)} · Durum: {st.label}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
         <div className="flex items-center gap-2">
           <Link to="/varliklar" className="btn-secondary">← Geri</Link>
           {isEditor && <button onClick={() => setEditing(true)} className="btn-secondary">Düzenle</button>}
@@ -279,7 +308,7 @@ export default function AssetDetailPage() {
           </div>
 
           {isEditor && (
-            <div className="card p-6 mt-6">
+            <div id="asset-maintenance-card" className="card scroll-mt-24 p-6 mt-6">
               <h2 className="text-lg font-bold text-navy-900 mb-4 flex items-center gap-2">
                 <Plus className="w-4 h-4" /> Stok Güncelleme
               </h2>
@@ -343,7 +372,7 @@ export default function AssetDetailPage() {
           <div className="card p-6 h-fit">
             <h2 className="text-lg font-bold text-navy-900 mb-4">QR Kod</h2>
             <div className="flex flex-col items-center justify-center p-4 bg-white border border-slate-200 rounded-xl">
-              <QRCodeCanvas value={assetDetailUrl(asset.id)} size={160} level="H" />
+              <QRCodeCanvas value={assetMaintenanceUrl(asset.id)} size={160} level="H" />
               <p className="mt-2 break-all text-center text-xs font-mono text-navy-600">{asset.kod}</p>
               <button onClick={() => window.print()} className="mt-3 btn-secondary text-xs">
                 Etiket Yazdır

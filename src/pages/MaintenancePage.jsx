@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Plus, CheckCircle2, ListChecks, X, Wrench, ClipboardList } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import AssetThumbnail from '../components/AssetThumbnail';
@@ -31,6 +31,8 @@ function statusBadgeClass(kind) {
 
 export default function MaintenancePage() {
   const { db, isEditor, saveDb } = useAppContext();
+  const [searchParams] = useSearchParams();
+  const focusedAssetId = searchParams.get('varlik');
   const [filter, setFilter] = useState('all');
   const [showAdd, setShowAdd] = useState(false);
   const [toast, setToast] = useState('');
@@ -49,6 +51,17 @@ export default function MaintenancePage() {
     const timer = setTimeout(() => setToast(''), 4000);
     return () => clearTimeout(timer);
   }, [toast]);
+
+  useEffect(() => {
+    if (!focusedAssetId) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById(`maintenance-${focusedAssetId}`)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+    }, 180);
+    return () => window.clearTimeout(timer);
+  }, [focusedAssetId]);
 
   const filtered = assets.filter((asset) => {
     const st = maintenanceStatus(asset);
@@ -160,6 +173,15 @@ export default function MaintenancePage() {
         </div>
       )}
 
+      {focusedAssetId && (
+        <div className="mb-5 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+          <p className="text-sm font-black text-amber-950">QR ile açılan bakım kaydı</p>
+          <p className="mt-1 text-xs leading-5 text-amber-900">
+            Taranan varlık bakım çizelgesinde işaretlendi ve ekrana odaklandı.
+          </p>
+        </div>
+      )}
+
       <div className="mb-5 flex flex-wrap items-center gap-2">
         {FILTERS.map((item) => {
           const count = assets.filter((asset) => {
@@ -209,7 +231,11 @@ export default function MaintenancePage() {
             const dueText = st.due ? formatDate(st.due.toISOString().slice(0, 10)) : '—';
 
             return (
-              <div key={asset.id} className="card p-4 sm:p-5">
+              <div
+                key={asset.id}
+                id={`maintenance-${asset.id}`}
+                className={`card scroll-mt-24 p-4 sm:p-5 ${focusedAssetId === asset.id ? 'ring-2 ring-amber-400 ring-offset-2 ring-offset-zinc-100' : ''}`}
+              >
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                   <div className="min-w-0 flex-1">
                     <div className="mb-3 flex items-center gap-3">
