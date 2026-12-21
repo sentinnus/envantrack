@@ -28,7 +28,7 @@ export default function DashboardPage() {
           <p className="page-subtitle">Envanterin güncel durumu ve son işlemler</p>
         </div>
         <div className="flex items-center gap-2 self-start rounded-full border border-zinc-200 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-600 shadow-sm sm:self-auto">
-          <span className="h-2 w-2 rounded-full bg-zinc-500 shadow-[0_0_0_3px_rgba(113,113,122,0.14)]" />
+          <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.14)]" />
           {formatDateTime(new Date().toISOString())}
         </div>
       </div>
