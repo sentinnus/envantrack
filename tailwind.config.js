@@ -14,7 +14,7 @@ const monochrome = {
 };
 
 const monochromeAliases = Object.fromEntries(
-  ['amber', 'blue', 'emerald', 'green', 'navy', 'red', 'rose', 'slate', 'teal']
+  ['blue', 'navy', 'rose', 'slate', 'teal']
     .map((color) => [color, monochrome])
 );
 

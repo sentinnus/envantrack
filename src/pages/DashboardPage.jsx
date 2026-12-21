@@ -35,9 +35,9 @@ export default function DashboardPage() {
 
       <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         {statCard('Toplam Varlık', assets.length, Layout)}
-        {statCard('Kritik Stok', criticalCount, ShieldAlert)}
-        {statCard('Yaklaşan Bakım', maintenance.yaklasan, Clock)}
-        {statCard('Geciken Bakım', maintenance.gecmis, AlertCircle)}
+        {statCard('Kritik Stok', criticalCount, ShieldAlert, 'danger')}
+        {statCard('Yaklaşan Bakım', maintenance.yaklasan, Clock, 'warning')}
+        {statCard('Geciken Bakım', maintenance.gecmis, AlertCircle, 'danger')}
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -64,7 +64,11 @@ export default function DashboardPage() {
                   <tr><td colSpan="5" className="py-8 text-center text-zinc-400">Henüz hareket yok</td></tr>
                 ) : sonHareketler.map((m) => {
                   const asset = assets.find((item) => item.id === m.assetId);
-                  const typeClass = m.tip === 'ariza' ? 'bg-zinc-950 text-white' : m.tip === 'bakim' ? 'bg-zinc-200 text-zinc-800' : 'bg-zinc-100 text-zinc-700';
+                  const typeClass = m.tip === 'ariza'
+                    ? 'bg-red-50 text-red-700'
+                    : m.tip === 'giris' || m.tip === 'bakim'
+                      ? 'bg-emerald-50 text-emerald-700'
+                      : 'bg-zinc-100 text-zinc-700';
                   return (
                     <tr key={m.id}>
                       <td className="whitespace-nowrap text-zinc-500">{formatDate(m.tarih)}</td>
@@ -84,9 +88,9 @@ export default function DashboardPage() {
           <h2 className="mb-5 text-base font-bold text-zinc-950">Durum Özeti</h2>
           <div className="space-y-2">
             {[
-              { label: 'Aktif', value: assets.filter((a) => a.durum === 'aktif').length, dot: 'bg-zinc-700' },
-              { label: 'Bakımda', value: assets.filter((a) => a.durum === 'bakımda').length, dot: 'bg-zinc-500' },
-              { label: 'Arızalı', value: assets.filter((a) => a.durum === 'arızalı').length, dot: 'bg-zinc-900' },
+              { label: 'Aktif', value: assets.filter((a) => a.durum === 'aktif').length, dot: 'bg-emerald-500' },
+              { label: 'Bakımda', value: assets.filter((a) => a.durum === 'bakımda').length, dot: 'bg-amber-500' },
+              { label: 'Arızalı', value: assets.filter((a) => a.durum === 'arızalı').length, dot: 'bg-red-500' },
               { label: 'Kullanılmıyor', value: assets.filter((a) => a.durum === 'kullanılmıyor').length, dot: 'bg-zinc-300' }
             ].map((item) => (
               <div key={item.label} className="flex items-center justify-between rounded-xl border border-zinc-100 px-3 py-3">
@@ -125,7 +129,7 @@ export default function DashboardPage() {
               >
                 <div className="flex items-start justify-between gap-2">
                   <p className="truncate text-sm font-bold text-zinc-900">{asset.ad}</p>
-                  <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${status.kind === 'gecikmiş' ? 'bg-zinc-950 text-white' : 'bg-zinc-200 text-zinc-800'}`}>
+                  <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${status.kind === 'gecikmiş' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-800'}`}>
                     {status.label}
                   </span>
                 </div>
@@ -142,7 +146,13 @@ export default function DashboardPage() {
   );
 }
 
-function statCard(title, value, Icon) {
+function statCard(title, value, Icon, tone = 'neutral') {
+  const iconTone = tone === 'danger'
+    ? 'bg-red-50 text-red-700 ring-1 ring-inset ring-red-100'
+    : tone === 'warning'
+      ? 'bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-100'
+      : 'bg-zinc-100 text-zinc-800';
+
   return (
     <div className="card p-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-22px_rgba(24,24,27,0.32)] sm:p-5">
       <div className="flex items-start justify-between gap-2">
@@ -150,7 +160,7 @@ function statCard(title, value, Icon) {
           <p className="truncate text-xs font-semibold text-zinc-500 sm:text-sm">{title}</p>
           <h3 className="mt-2 text-2xl font-black tracking-tight text-zinc-950 sm:text-3xl">{value}</h3>
         </div>
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-zinc-100 text-zinc-800 sm:h-11 sm:w-11">
+        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl sm:h-11 sm:w-11 ${iconTone}`}>
           <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
         </div>
       </div>
